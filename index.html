@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדריך התקנת BMAD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --accent-cyan: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-yellow: #d29922;
+            --accent-orange: #f0883e;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --border-color: #30363d;
+            --glow-cyan: rgba(88, 166, 255, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Heebo', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(var(--border-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            z-index: -1;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            padding: 4rem 0;
+            position: relative;
+        }
+        
+        .logo-container {
+            display: inline-block;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .logo {
+            font-size: 5rem;
+            font-weight: 800;
+            letter-spacing: -3px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes logoGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px var(--glow-cyan)); }
+            50% { filter: drop-shadow(0 0 40px var(--accent-cyan)); }
+        }
+        
+        .logo-badge {
+            position: absolute;
+            top: -10px;
+            left: -30px;
+            background: var(--accent-green);
+            color: var(--bg-primary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            transform: rotate(-12deg);
+        }
+        
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+        
+        .version-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 100px;
+            font-size: 0.85rem;
+        }
+        
+        .version-badge i {
+            color: var(--accent-yellow);
+        }
+        
+        .version-badge code {
+            background: var(--bg-tertiary);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            color: var(--accent-cyan);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .step {
+            position: relative;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .step:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 30px var(--glow-cyan);
+            transform: translateY(-2px);
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--bg-primary);
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+        
+        .step-content {
+            padding: 1.5rem;
+        }
+        
+        .step-text {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+        
+        .step-text strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .code-block {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            direction: ltr;
+            font-family: 'Courier New', Consolas, monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+        }
+        
+        .code-block .prompt {
+            color: var(--accent-green);
+            user-select: none;
+        }
+        
+        .code-block .command {
+            color: var(--accent-cyan);
+        }
+        
+        kbd {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 2rem;
+            padding: 0.25rem 0.5rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-bottom-width: 3px;
+            border-radius: 6px;
+            font-family: 'Heebo', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+        
+        .key-combo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            direction: ltr;
+        }
+        
+        .key-combo span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .step-image {
+            margin-top: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        
+        .step-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .step-image:hover img {
+            transform: scale(1.02);
+        }
+        
+        .tip, .warning {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        
+        .tip {
+            background: rgba(63, 185, 80, 0.1);
+            border: 1px solid rgba(63, 185, 80, 0.3);
+        }
+        
+        .tip i {
+            color: var(--accent-green);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .warning {
+            background: rgba(210, 153, 34, 0.1);
+            border: 1px solid rgba(210, 153, 34, 0.3);
+        }
+        
+        .warning i {
+            color: var(--accent-yellow);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .error-note {
+            background: rgba(240, 136, 62, 0.1);
+            border: 1px solid rgba(240, 136, 62, 0.3);
+        }
+        
+        .error-note i {
+            color: var(--accent-orange);
+        }
+        
+        .success-section {
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(63, 185, 80, 0.1), rgba(88, 166, 255, 0.1));
+            border: 1px solid var(--accent-green);
+            border-radius: 16px;
+            margin-top: 3rem;
+        }
+        
+        .success-section h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--accent-green);
+        }
+        
+        .success-section p {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+            color: var(--accent-green);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        footer i {
+            margin-left: 0.25rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .logo {
+                font-size: 3.5rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .step-header {
+                flex-wrap: wrap;
+            }
+            
+            .code-block {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <span class="logo-badge">ALPHA</span>
+                <div class="logo">BMAD</div>
+            </div>
+            <h1>מדריך התקנה מהיר</h1>
+            <p class="subtitle">Build More, Architect Dreams</p>
+            <div class="version-badge">
+                <i class="ti ti-bolt"></i>
+                גרסה נוכחית: <code>v6.0.0-alpha.23</code>
+            </div>
+        </header>
+        
+        <main class="steps">
+            <!-- Step 1 -->
+            <article class="step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h2 class="step-title">יצירת תיקיה חדשה</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-text">
+                        פותחים תיקיה חדשה בדסקטופ בשם <strong>workshop-bmad</strong>
+                    </p>
+                    <div class="step-image">
+                        <img src="step1.png" alt="יצירת תיקיית workshop-bmad בדסקטופ">
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Step 2 -->
+            <article class="step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h2 class="step-title">פתיחת Cursor</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-text">
+                        פותחים את Cursor ופותחים חלון חדש עם קיצור המקלדת:
+                    </p>
+                    <div class="key-combo">
+                        <kbd>Ctrl</kbd>
+                        <span>+</span>
+                        <kbd>Shift</kbd>
+                        <span>+</span>
+                        <kbd>N</kbd>
+                    </div>
+                    <div class="step-image">
+                        <img src="step2.png" alt="מסך הפתיחה של Cursor">
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Step 3 -->
+            <article class="step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h2 class="step-title">פתיחת הפרויקט</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-text">
+                        לוחצים על <strong>Open project</strong> ופותחים את התיקייה שיצרנו (workshop-bmad)
+                    </p>
+                    <div class="step-image">
+                        <img src="step2.png" alt="בחירת Open project ב-Cursor">
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Step 4 -->
+            <article class="step">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <h2 class="step-title">פתיחת טרמינל חדש</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-text">
+                        פותחים טרמינל חדש דרך התפריט <strong>Terminal → New Terminal</strong>
+                    </p>
+                    <div class="key-combo">
+                        <kbd>Ctrl</kbd>
+                        <span>+</span>
+                        <kbd>Shift</kbd>
+                        <span>+</span>
+                        <kbd>`</kbd>
+                    </div>
+                    <div class="step-image">
+                        <img src="step4-5.png" alt="פתיחת טרמינל חדש ב-Cursor">
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Step 5 -->
+            <article class="step">
+                <div class="step-header">
+                    <div class="step-number">5</div>
+                    <h2 class="step-title">הרצת פקודת ההתקנה</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-text">
+                        מקלידים את הפקודה הבאה בטרמינל ולוחצים <kbd>Enter</kbd>:
+                    </p>
+                    <div class="code-block">
+                        <span class="prompt">$</span>
+                        <span class="command">npx bmad-method@alpha install</span>
+                    </div>
+                    <div class="tip error-note">
+                        <i class="ti ti-tool"></i>
+                        <div>במידה ונתקלתם בשגיאה - פנו אליי בפרטי ואעזור לכם</div>
+                    </div>
+                    <div class="step-image">
+                        <img src="step4.png" alt="הקלדת פקודת ההתקנה">
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Step 6 -->
+            <article class="step">
+                <div class="step-header">
+                    <div class="step-number">6</div>
+                    <h2 class="step-title">אישור מיקום ההתקנה</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-text">
+                        כשנשאלים על <strong>Installation directory</strong> - פשוט לוחצים <kbd>Enter</kbd> כדי להתקין בתוך התיקייה הנוכחית
+                    </p>
+                    <div class="step-image">
+                        <img src="step5.png" alt="מסך הפתיחה של BMAD installer">
+                    </div>
+                    <div class="step-image" style="margin-top: 1rem;">
+                        <img src="step6.png" alt="אישור מיקום ההתקנה">
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Step 7 -->
+            <article class="step">
+                <div class="step-header">
+                    <div class="step-number">7</div>
+                    <h2 class="step-title">בחירת IDE - Cursor</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-text">
+                        כשמתבקשים לבחור IDE:
+                    </p>
+                    <ul style="color: var(--text-secondary); margin: 1rem 0; padding-right: 1.5rem;">
+                        <li>מדפדפים עם <strong>חצים למעלה/למטה</strong></li>
+                        <li>מסמנים <strong>Cursor</strong> עם מקש <kbd>Space</kbd> (רווח)</li>
+                        <li>לוחצים <kbd>Enter</kbd> לאישור</li>
+                    </ul>
+                    <div class="tip">
+                        <i class="ti ti-bulb"></i>
+                        <div>אם זה לא עובד בפעם הראשונה - לוחצים <kbd>Enter</kbd> פעם אחת, אז מדפדפים, בוחרים עם רווח, ושוב <kbd>Enter</kbd></div>
+                    </div>
+                    <div class="step-image">
+                        <img src="step7.png" alt="בחירת Cursor כ-IDE">
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Step 8 -->
+            <article class="step">
+                <div class="step-header">
+                    <div class="step-number">8</div>
+                    <h2 class="step-title">התקנת מודולים של BMAD</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-text">
+                        כשנשאלים על התקנת מודולים רשמיים - לוחצים <kbd>Enter</kbd> (או Y) כדי לבחור כן
+                    </p>
+                    <div class="step-image">
+                        <img src="step8.png" alt="שאלה על התקנת מודולים">
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Step 9 -->
+            <article class="step">
+                <div class="step-header">
+                    <div class="step-number">9</div>
+                    <h2 class="step-title">בחירת המודולים BMB ו-BMM</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-text">
+                        בוחרים את המודולים הבאים:
+                    </p>
+                    <ul style="color: var(--text-secondary); margin: 1rem 0; padding-right: 1.5rem;">
+                        <li><strong>BMB</strong> - BMad Builder (Agent, Workflow and Module Builder)</li>
+                        <li><strong>BMM</strong> - BMad Method Agile-AI Driven-Development</li>
+                    </ul>
+                    <p class="step-text">
+                        משתמשים ב-<kbd>Space</kbd> לסימון ו-<kbd>Enter</kbd> לאישור
+                    </p>
+                    <div class="step-image">
+                        <img src="step9.png" alt="בחירת מודולים BMB ו-BMM">
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Step 10 -->
+            <article class="step">
+                <div class="step-header">
+                    <div class="step-number">10</div>
+                    <h2 class="step-title">סיום ההתקנה</h2>
+                </div>
+                <div class="step-content">
+                    <p class="step-text">
+                        מכאן - פשוט לוחצים <kbd>Enter</kbd> עד סוף ההתקנה
+                    </p>
+                    <div class="warning">
+                        <i class="ti ti-alert-triangle"></i>
+                        <div><strong>חשוב:</strong> אל תשנו שום דבר! גם כאשר מוצג לכם Y/n - פשוט לוחצים <kbd>Enter</kbd></div>
+                    </div>
+                    <div class="step-image">
+                        <img src="step10.png" alt="סיום ההתקנה בהצלחה">
+                    </div>
+                </div>
+            </article>
+            
+            <!-- Success -->
+            <section class="success-section">
+                <i class="ti ti-circle-check success-icon"></i>
+                <h2>ההתקנה הושלמה!</h2>
+                <p>BMAD מותקן ומוכן לשימוש. עכשיו אפשר להתחיל לבנות!</p>
+            </section>
+        </main>
+        
+        <footer>
+            <p>
+                <i class="ti ti-book"></i> תיעוד: <a href="http://docs.bmad-method.org/" target="_blank">docs.bmad-method.org</a>
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+                <i class="ti ti-brand-github"></i> GitHub: <a href="https://github.com/bmad-code-org/BMAD-METHOD" target="_blank">BMAD-METHOD</a>
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+                <i class="ti ti-brand-youtube"></i> YouTube: <a href="https://www.youtube.com/@BMadCode" target="_blank">@BMadCode</a>
+            </p>
+            <p style="margin-top: 1rem; opacity: 0.6;">
+                Build More, Architect Dreams | v6.0.0-alpha.23
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
